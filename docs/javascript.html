@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JavaScript Dokümantasyonu: Değişkenler, Fonksiyonlar, DOM ve Daha Fazlası | Quarteng</title>
+<meta name="description" content="JavaScript için kapsamlı Türkçe başvuru: veri türleri, değişkenler, operatörler, fonksiyonlar, diziler, nesneler, DOM, olaylar ve asenkron programlama.">
+<meta name="robots" content="index,follow"><link rel="canonical" href="https://quarteng.github.io/docs/javascript.html">
+<meta property="og:type" content="article"><meta property="og:title" content="JavaScript Dokümantasyonu | Quarteng"><meta property="og:description" content="JavaScript dil temelleri, DOM ve asenkron programlama için kapsamlı Türkçe referans.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/css/style.css"><script defer src="../assets/js/main.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"JavaScript Dokümantasyonu","author":{"@type":"Organization","name":"Quarteng"},"inLanguage":"tr","mainEntityOfPage":"https://quarteng.github.io/docs/html.html"}</script>
+</head><body>
+<a class="skip-link" href="#main">İçeriğe geç</a><header class="site-header"><a class="brand" href="../index.html"><span class="brand-mark">Q</span><span>quarteng<span class="brand-dot">.</span></span></a><button class="mobile-menu" aria-label="Menüyü aç" aria-expanded="false">☰</button><nav class="top-nav"><a href="html.html">HTML</a><a href="css.html">CSS</a><a href="javascript.html">JavaScript</a><a href="../about.html">Hakkında</a></nav><div class="header-actions"><a class="github-link" href="https://github.com/quarteng" target="_blank" rel="noopener">GitHub ↗</a><button class="theme-toggle" aria-label="Renk temasını değiştir">◐</button></div></header>
+<div class="docs-layout"><aside class="docs-sidebar"><p class="sidebar-title">JAVASCRIPT REFERANSI</p><div class="sidebar-group"><strong>Başlangıç</strong><a href="#nedir">JavaScript nedir?</a><a href="#calisma">Çalışma ortamı</a><a href="#degiskenler">Değişkenler</a></div><div class="sidebar-group"><strong>İçerik</strong><a href="#veri">Veri türleri</a><a href="#operatorler">Operatörler</a><a href="#kosullar">Koşullar ve döngüler</a><a href="#fonksiyonlar">Fonksiyonlar</a><a href="#diziler">Diziler</a><a href="#nesneler">Nesneler</a></div><div class="sidebar-group"><strong>İleri başlıklar</strong><a href="#dom">DOM</a><a href="#olaylar">Olaylar</a><a href="#asenkron">Asenkron JavaScript</a><a href="#moduller">Modüller</a><a href="#hata">Hata yönetimi</a><a href="#depolama">Tarayıcı depolama</a></div><div class="sidebar-group"><strong>Diğer dokümanlar</strong><a href="css.html">CSS dokümantasyonu →</a><a href="javascript.html">JavaScript dokümantasyonu →</a></div></aside>
+<main id="main" class="docs-content"><div class="breadcrumbs"><a href="../index.html">Ana sayfa</a> / Dokümantasyon / HTML</div><span class="eyebrow">WEB STANDARTLARI · REFERANS</span><h1>JavaScript Dokümantasyonu</h1><p class="docs-intro">JavaScript, web sayfalarına etkileşim kazandıran, tarayıcıda ve farklı çalışma ortamlarında kullanılabilen programlama dilidir. Değişkenler, fonksiyonlar, veri yapıları, olaylar, DOM ve asenkron işlemler bu dilin temel parçalarıdır. Bu referans temel kavramlardan modern JavaScript özelliklerine uzanır.</p><div class="doc-meta"><span>BAŞLANGIÇ → İLERİ</span><span>SEMANTİK HTML</span><span>GÜNCEL REFERANS</span></div>
+<section><h2 id="nedir">JavaScript nedir?</h2><p>JavaScript, ECMAScript standardı üzerine gelişen dinamik, çok paradigmali bir programlama dilidir. Web tarayıcılarında kullanıcı etkileşimlerini yönetebilir; sunucu tarafında ve başka ortamlarda da çalışabilir. HTML sayfanın yapısını, CSS görünümünü, JavaScript ise davranışını yönetmek için sıkça birlikte kullanılır.</p><div class="info-box"><p><strong>Not:</strong> JavaScript ile Java farklı dillerdir. İsim benzerliği, aynı teknoloji oldukları anlamına gelmez.</p></div></section>
+<section><h2 id="calisma">Çalışma ortamı</h2><p>Tarayıcı geliştirici araçlarının Console bölümü küçük JavaScript denemeleri için kullanılabilir. Bir HTML sayfasına harici dosya bağlamak için <code>script</code> elementi kullanılır. <code>defer</code>, HTML ayrıştırılırken dosyanın indirilmesini ve belge ayrıştırıldıktan sonra çalışmasını sağlar.</p><div class="code-block"><pre><code>&lt;script src="assets/js/main.js" defer&gt;&lt;/script&gt;</code></pre></div><p>Modern tarayıcılar ES modüllerini destekler. Modül kullanırken <code>type="module"</code> niteliği eklenir.</p></section>
+<section><h2 id="degiskenler">Değişkenler: let ve const</h2><p>Değişkenler verileri isimlerle saklar. Modern JavaScript'te çoğunlukla <code>const</code> ve gerektiğinde yeniden atama yapılacaksa <code>let</code> kullanılır. Eski <code>var</code> anahtar sözcüğü fonksiyon kapsamı ve hoisting davranışları nedeniyle yeni kodda genellikle tercih edilmez.</p><div class="code-block"><pre><code>const siteName = "Quarteng";
+let visitCount = 0;
+
+visitCount = visitCount + 1;
+console.log(siteName, visitCount);</code></pre></div><p><code>const</code> değişkenine yeniden değer atanamaz; ancak const ile tanımlanmış bir nesnenin veya dizinin içeriği değiştirilebilir. Bu ayrımı anlamak önemlidir.</p></section>
+<section><h2 id="veri">Temel veri türleri</h2><p>JavaScript'in ilkel türleri string, number, bigint, boolean, undefined, symbol ve null'dur. Nesneler ve diziler referans türleri olarak ele alınır. <code>typeof</code> operatörü birçok değerin türünü gösterir; ancak <code>typeof null</code> tarihsel uyumluluk nedeniyle "object" döndürür.</p><div class="code-block"><pre><code>const title = "Merhaba";       // string
+const count = 12;              // number
+const active = true;           // boolean
+let selected;                  // undefined
+const emptyValue = null;       // null
+const tags = ["html", "css"];  // array
+const user = { name: "Ada" };  // object</code></pre></div><p>Tür dönüşümlerinde açık dönüşüm fonksiyonları olan <code>Number()</code>, <code>String()</code> ve <code>Boolean()</code> çoğu durumda daha okunabilir kod sağlar.</p></section>
+<section><h2 id="operatorler">Operatörler</h2><p>Aritmetik operatörler toplama, çıkarma, çarpma ve bölme işlemlerini yapar. Karşılaştırma operatörleri değerleri karşılaştırır. Eşitlik kontrolünde tür dönüşümü yapmayan <code>===</code> ve <code>!==</code> çoğunlukla tercih edilir.</p><div class="code-block"><pre><code>const total = 8 + 4;
+const isSame = total === 12;
+const canEnter = isSame && total > 0;
+const label = canEnter ? "Açık" : "Kapalı";</code></pre></div><p><code>&&</code> mantıksal VE, <code>||</code> mantıksal VEYA, <code>!</code> mantıksal DEĞİL operatörüdür. <code>??</code> nullish coalescing operatörü yalnızca null veya undefined değerlerde varsayılan değer sağlar.</p></section>
+<section><h2 id="kosullar">Koşullar ve döngüler</h2><p><code>if</code> ve <code>else</code> koşula göre farklı kodların çalışmasını sağlar. Birden fazla koşul için <code>else if</code> kullanılabilir. Çok sayıda sabit seçenek için <code>switch</code> uygun olabilir.</p><div class="code-block"><pre><code>const score = 82;
+if (score >= 90) {
+  console.log("A");
+} else if (score >= 70) {
+  console.log("B");
+} else {
+  console.log("Geliştirilebilir");
+}
+
+for (let i = 0; i < 3; i++) {
+  console.log(i);
+}</code></pre></div><p><code>for</code>, <code>while</code> ve <code>for...of</code> farklı döngü ihtiyaçlarına yanıt verir. <code>break</code> döngüyü, <code>continue</code> mevcut turu sonlandırır.</p></section>
+<section><h2 id="fonksiyonlar">Fonksiyonlar</h2><p>Fonksiyonlar tekrar kullanılabilir kod bloklarıdır. Parametre alabilir ve <code>return</code> ile sonuç döndürebilir. Fonksiyon bildirimi, fonksiyon ifadesi ve ok fonksiyonu farklı yazım biçimleridir.</p><div class="code-block"><pre><code>function add(a, b) {
+  return a + b;
+}
+
+const multiply = (a, b) => a * b;
+
+console.log(add(3, 4));
+console.log(multiply(3, 4));</code></pre></div><p>Varsayılan parametreler, rest parametresi ve callback fonksiyonları yaygın özelliklerdir. Fonksiyonlar JavaScript'te birinci sınıf değerlerdir; değişkene atanabilir ve başka fonksiyonlara aktarılabilir.</p></section>
+<section><h2 id="diziler">Diziler</h2><p>Diziler sıralı veri koleksiyonlarıdır ve sıfır tabanlı indeks kullanır. <code>push()</code> sona eleman ekler, <code>pop()</code> son elemanı çıkarır. <code>map()</code> her elemanı dönüştürerek yeni dizi, <code>filter()</code> koşulu sağlayan elemanlardan yeni dizi üretir. <code>find()</code> ilk eşleşeni döndürür.</p><div class="code-block"><pre><code>const numbers = [1, 2, 3, 4, 5];
+const doubled = numbers.map(number => number * 2);
+const even = numbers.filter(number => number % 2 === 0);
+const firstLarge = numbers.find(number => number > 3);
+
+console.log(doubled, even, firstLarge);</code></pre></div><p><code>forEach()</code> her eleman için işlem yapar ve yeni dizi döndürmez. <code>reduce()</code> değerleri tek bir sonuçta birleştirebilir. Bu metotların orijinal diziyi değiştirip değiştirmediğini bilmek önemlidir.</p></section>
+<section><h2 id="nesneler">Nesneler</h2><p>Nesneler anahtar-değer çiftleri tutar. Özelliklere nokta veya köşeli parantez notasyonuyla erişilebilir. İç içe nesnelerde olmayan bir özelliğe erişirken hata oluşmasını önlemek için optional chaining (<code>?.</code>) kullanılabilir.</p><div class="code-block"><pre><code>const person = {
+  name: "Ada",
+  role: "developer",
+  skills: ["HTML", "CSS"]
+};
+
+console.log(person.name);
+console.log(person["role"]);
+console.log(person.address?.city);</code></pre></div><p>Object destructuring, spread syntax ve <code>Object.keys()</code>, <code>Object.values()</code>, <code>Object.entries()</code> nesnelerle çalışmayı kolaylaştırır.</p></section>
+<section><h2 id="dom">DOM ile çalışma</h2><p>DOM (Document Object Model), HTML belgesini JavaScript'in erişebileceği nesne ağacı olarak temsil eder. <code>document.querySelector()</code> ilk eşleşen elementi, <code>querySelectorAll()</code> eşleşen elementler koleksiyonunu seçer.</p><div class="code-block"><pre><code>const heading = document.querySelector("h1");
+const button = document.querySelector("#change-title");
+
+button?.addEventListener("click", () => {
+  heading.textContent = "Başlık güncellendi";
+});</code></pre></div><p>Kullanıcıdan gelen metinleri sayfaya eklerken <code>innerHTML</code> yerine çoğu durumda <code>textContent</code> kullanmak daha güvenlidir. Yeni elementler <code>document.createElement()</code> ile oluşturulup <code>append()</code> ile eklenebilir.</p></section>
+<section><h2 id="olaylar">Olaylar</h2><p>Olaylar kullanıcı etkileşimlerini veya tarayıcıdaki değişiklikleri temsil eder. <code>addEventListener()</code> bir elemente olay dinleyicisi ekler. Yaygın olaylar arasında click, input, change, submit, keydown ve load bulunur.</p><div class="code-block"><pre><code>const form = document.querySelector("form");
+
+form?.addEventListener("submit", event => {
+  event.preventDefault();
+  const data = new FormData(form);
+  console.log(data.get("email"));
+});</code></pre></div><p>Olay yayılımı capture ve bubble aşamalarından oluşur. <code>event.target</code> olayın başladığı elementi, <code>event.currentTarget</code> ise dinleyicinin bağlı olduğu elementi gösterir. Form gönderiminde <code>preventDefault()</code> varsayılan gezinmeyi durdurabilir.</p></section>
+<section><h2 id="asenkron">Asenkron JavaScript: Promise, async ve await</h2><p>Asenkron işlemler, ağ istekleri veya zaman alan işler tamamlanırken ana akışın bloke edilmesini önlemeye yardımcı olur. Promise bir işlemin gelecekte tamamlanabilecek sonucunu temsil eder. <code>async</code> fonksiyonlar her zaman Promise döndürür; <code>await</code> bir Promise sonucunu beklemeyi daha okunabilir hale getirir.</p><div class="code-block"><pre><code>async function loadData() {
+  try {
+    const response = await fetch("/api/items");
+    if (!response.ok) {
+      throw new Error(`HTTP hata: ${response.status}`);
+    }
+    const data = await response.json();
+    console.log(data);
+  } catch (error) {
+    console.error("Veri alınamadı:", error);
+  }
+}</code></pre></div><p>Gerçek uygulamalarda ağ hataları, HTTP hata durumları, iptal ve yükleniyor durumları ayrı ayrı ele alınmalıdır. <code>Promise.all()</code> birden fazla Promise'in birlikte tamamlanmasını bekler; bir tanesi reddedilirse sonuç da reddedilir.</p></section>
+<section><h2 id="moduller">Modüller</h2><p>ES modülleri kodu farklı dosyalara ayırır. <code>export</code> dışarı açılacak değerleri, <code>import</code> ise başka modülden alınacak değerleri belirtir.</p><div class="code-block"><pre><code>// math.js
+export function sum(a, b) {
+  return a + b;
+}
+
+// app.js
+import { sum } from "./math.js";
+console.log(sum(2, 5));</code></pre></div><p>Tarayıcıda modüller için script elementinde <code>type="module"</code> kullanılır. Modüller kendi kapsamlarına sahiptir ve varsayılan olarak strict mode'da çalışır.</p></section>
+<section><h2 id="hata">Hata yönetimi ve hata ayıklama</h2><p><code>try...catch</code> hata oluşabilecek kodları yönetir. <code>throw</code> özel hata fırlatır. Hataları sessizce yutmak yerine anlamlı bağlamla kaydetmek ve kullanıcıya uygun geri bildirim vermek gerekir.</p><div class="code-block"><pre><code>function parseAge(value) {
+  const age = Number(value);
+  if (!Number.isFinite(age) || age < 0) {
+    throw new TypeError("Geçerli bir yaş değeri gerekli.");
+  }
+  return age;
+}</code></pre></div><p>Tarayıcı geliştirici araçlarında breakpoint, call stack, network paneli ve console çıktıları hatanın kaynağını bulmaya yardımcı olur.</p></section>
+<section><h2 id="depolama">Tarayıcı depolama</h2><p><code>localStorage</code> tarayıcı oturumları arasında kalabilen string veriler saklar. <code>sessionStorage</code> sekme oturumuyla sınırlıdır. Nesneler JSON ile metne dönüştürülüp tekrar parse edilebilir. Depolama alanı hassas sırlar için uygun değildir; aynı origin'deki JavaScript kodları erişebilir.</p><div class="code-block"><pre><code>const settings = { theme: "dark" };
+localStorage.setItem("settings", JSON.stringify(settings));
+
+const saved = localStorage.getItem("settings");
+const parsed = saved ? JSON.parse(saved) : null;</code></pre></div><p>Depolama erişimi hata verebilir; kullanıcı tercihleri ve gizlilik beklentileri dikkate alınmalıdır. Büyük veri veya hassas veri için uygun sunucu tarafı tasarımı gerekir.</p></section>
+<div class="doc-nav-bottom"><a href="../index.html">← Ana sayfa</a><a href="css.html">CSS dokümantasyonu →</a></div>
+</main></div>
+<footer class="site-footer"><div class="container footer-main"><a class="brand" href="../index.html"><span class="brand-mark">Q</span><span>quarteng<span class="brand-dot">.</span></span></a><p>Web geliştirme bilgisini herkes için erişilebilir kıl.</p><div class="footer-links"><a href="html.html">HTML</a><a href="css.html">CSS</a><a href="javascript.html">JavaScript</a><a href="../about.html">Hakkında</a><a href="https://github.com/quarteng">GitHub ↗</a></div></div><div class="container footer-bottom"><span>© <span data-year></span> Quarteng. Açık kaynak.</span><span>Geliştirici: Mehmet Şahin · <a href="mailto:mdev.team@proton.me">mdev.team@proton.me</a></span></div></footer>
+</body></html>

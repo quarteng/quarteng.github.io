@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HTML Dokümantasyonu: Etiketler, Semantik, Formlar ve Daha Fazlası | Quarteng</title>
+<meta name="description" content="HTML için kapsamlı Türkçe başvuru: belge yapısı, etiketler, semantik HTML, bağlantılar, görseller, tablolar, formlar, erişilebilirlik ve SEO temelleri.">
+<meta name="robots" content="index,follow"><link rel="canonical" href="https://quarteng.github.io/docs/html.html">
+<meta property="og:type" content="article"><meta property="og:title" content="HTML Dokümantasyonu | Quarteng"><meta property="og:description" content="HTML belge yapısı ve temel elementler için kapsamlı Türkçe referans.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/css/style.css"><script defer src="../assets/js/main.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"HTML Dokümantasyonu","author":{"@type":"Organization","name":"Quarteng"},"inLanguage":"tr","mainEntityOfPage":"https://quarteng.github.io/docs/html.html"}</script>
+</head><body>
+<a class="skip-link" href="#main">İçeriğe geç</a><header class="site-header"><a class="brand" href="../index.html"><span class="brand-mark">Q</span><span>quarteng<span class="brand-dot">.</span></span></a><button class="mobile-menu" aria-label="Menüyü aç" aria-expanded="false">☰</button><nav class="top-nav"><a href="html.html">HTML</a><a href="css.html">CSS</a><a href="javascript.html">JavaScript</a><a href="../about.html">Hakkında</a></nav><div class="header-actions"><a class="github-link" href="https://github.com/quarteng" target="_blank" rel="noopener">GitHub ↗</a><button class="theme-toggle" aria-label="Renk temasını değiştir">◐</button></div></header>
+<div class="docs-layout"><aside class="docs-sidebar"><p class="sidebar-title">HTML REFERANSI</p><div class="sidebar-group"><strong>Başlangıç</strong><a href="#nedir">HTML nedir?</a><a href="#belge-yapisi">Belge yapısı</a><a href="#etiket-ozellik">Etiket ve nitelik</a></div><div class="sidebar-group"><strong>İçerik</strong><a href="#metin">Metin elementleri</a><a href="#baglantilar">Bağlantılar</a><a href="#gorseller">Görseller ve medya</a><a href="#listeler">Listeler</a><a href="#tablolar">Tablolar</a></div><div class="sidebar-group"><strong>İleri başlıklar</strong><a href="#semantik">Semantik HTML</a><a href="#formlar">Formlar</a><a href="#erisilebilirlik">Erişilebilirlik</a><a href="#seo">HTML ve SEO</a><a href="#performans">Performans</a></div><div class="sidebar-group"><strong>Diğer dokümanlar</strong><a href="css.html">CSS dokümantasyonu →</a><a href="javascript.html">JavaScript dokümantasyonu →</a></div></aside>
+<main id="main" class="docs-content"><div class="breadcrumbs"><a href="../index.html">Ana sayfa</a> / Dokümantasyon / HTML</div><span class="eyebrow">WEB STANDARTLARI · REFERANS</span><h1>HTML Dokümantasyonu</h1><p class="docs-intro">HTML (HyperText Markup Language), web sayfalarının içeriğini ve yapısını tanımlayan işaretleme dilidir. Başlıkların, paragrafların, bağlantıların, görsellerin ve formların tarayıcıya nasıl anlamlandırılacağını söyler. HTML bir programlama dili değildir; içeriği anlamlı bir yapıda işaretler.</p><div class="doc-meta"><span>BAŞLANGIÇ → İLERİ</span><span>SEMANTİK HTML</span><span>GÜNCEL REFERANS</span></div>
+<section><h2 id="nedir">HTML nedir?</h2><p>Bir tarayıcı HTML belgesini ayrıştırır ve belge nesne modelini (DOM) oluşturur. CSS bu yapının görünümünü düzenler; JavaScript ise sayfaya davranış ve etkileşim ekleyebilir. Bu üç teknoloji birbirinin yerine geçmez, birlikte çalışır.</p><div class="info-box"><p><strong>Temel ayrım:</strong> HTML içerik ve anlamı, CSS sunumu, JavaScript davranışı tanımlar. Sağlam bir web sayfası önce anlamlı HTML ile başlar.</p></div></section>
+<section><h2 id="belge-yapisi">Belge yapısı</h2><p>Standart bir HTML belgesi, tarayıcıya belgenin HTML5 olduğunu bildiren doctype bildirimiyle başlar. <code>html</code> kök elementtir; <code>head</code> belge hakkında metadata taşır, <code>body</code> ise kullanıcıya sunulan içeriği barındırır.</p><div class="code-block"><pre><code>&lt;!doctype html&gt;
+&lt;html lang="tr"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Sayfa başlığı&lt;/title&gt;
+    &lt;meta name="description" content="Sayfanın kısa açıklaması."&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Ana başlık&lt;/h1&gt;
+    &lt;p&gt;Sayfa içeriği burada yer alır.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre></div><p><code>lang</code> niteliği sayfanın ana dilini belirtir. Karakter kodlaması için UTF-8 kullanmak Türkçe karakterlerin doğru görüntülenmesine yardımcı olur. Viewport meta etiketi mobil tarayıcıların sayfa genişliğini cihaz ekranına göre ayarlamasını sağlar.</p></section>
+<section><h2 id="etiket-ozellik">Etiketler ve nitelikler</h2><p>HTML elementleri genellikle açılış etiketi, içerik ve kapanış etiketinden oluşur. Örneğin <code>&lt;p&gt;Metin&lt;/p&gt;</code>. <code>img</code>, <code>br</code> ve <code>input</code> gibi void elementlerin kapanış etiketi bulunmaz.</p><h3>Yaygın nitelikler</h3><ul><li><strong>id:</strong> Belge içinde tekil bir kimlik sağlar.</li><li><strong>class:</strong> Bir veya daha fazla elementi ortak gruplandırır; CSS ve JavaScript tarafından kullanılabilir.</li><li><strong>href:</strong> Bağlantının hedef adresini belirtir.</li><li><strong>src:</strong> Görsel veya harici kaynağın adresini belirtir.</li><li><strong>alt:</strong> Görselin metinsel alternatifini sunar.</li><li><strong>title:</strong> Ek açıklama sağlayabilir; erişilebilir adın yerine kullanılmamalıdır.</li><li><strong>data-*:</strong> Özel veri nitelikleri tanımlar.</li></ul><p>Nitelik değerlerini tırnak içinde yazmak okunabilirliği artırır. Aynı id değerini bir sayfada birden fazla elemente vermek yerine ortak stiller için class kullanılır.</p></section>
+<section><h2 id="metin">Metin elementleri</h2><p>Başlıklar <code>h1</code> ile <code>h6</code> arasında hiyerarşik seviyeleri temsil eder. Başlık seviyeleri yalnızca yazı boyutuna göre değil, içeriğin yapısına göre seçilmelidir. Paragraflar <code>p</code>, önemli vurgu <code>strong</code>, metinsel vurgu <code>em</code> ile ifade edilir.</p><div class="code-block"><pre><code>&lt;article&gt;
+  &lt;h1&gt;Web standartları&lt;/h1&gt;
+  &lt;p&gt;HTML, web içeriğinin yapısını tanımlar.&lt;/p&gt;
+  &lt;h2&gt;Neden önemlidir?&lt;/h2&gt;
+  &lt;p&gt;Anlamlı yapı, kullanıcılar ve araçlar için
+    içeriği daha anlaşılır kılar.&lt;/p&gt;
+  &lt;p&gt;&lt;strong&gt;Önemli:&lt;/strong&gt; Yapıyı görsel
+    biçimlendirmeyle karıştırmayın.&lt;/p&gt;
+&lt;/article&gt;</code></pre></div><p><code>blockquote</code> uzun alıntılar, <code>q</code> kısa alıntılar, <code>code</code> kod parçaları, <code>pre</code> önceden biçimlendirilmiş metin ve <code>time</code> tarih/saat değerleri için kullanılabilir.</p></section>
+<section><h2 id="baglantilar">Bağlantılar</h2><p><code>a</code> elementi başka bir sayfaya, dosyaya veya aynı sayfa içindeki bir bölüme bağlantı verir. Bağlantı metni hedefi anlaşılır biçimde açıklamalıdır. “Buraya tıkla” gibi bağlamdan kopuk metinler yerine hedefin adı tercih edilir.</p><div class="code-block"><pre><code>&lt;a href="/hakkinda.html"&gt;Proje hakkında&lt;/a&gt;
+&lt;a href="#erisilebilirlik"&gt;Erişilebilirlik bölümüne git&lt;/a&gt;
+&lt;a href="https://developer.mozilla.org/" target="_blank"
+   rel="noopener noreferrer"&gt;MDN Web Docs&lt;/a&gt;</code></pre></div><p>Yeni sekmede açılan dış bağlantılarda <code>rel="noopener"</code> kullanımı eski tarayıcı davranışlarına karşı güvenli bir sınır sağlar. E-posta bağlantıları <code>mailto:</code>, telefon bağlantıları <code>tel:</code> şemasıyla oluşturulabilir.</p></section>
+<section><h2 id="gorseller">Görseller ve medya</h2><p><code>img</code> elementi görsel ekler. İçeriğe anlam katan görseller için açıklayıcı <code>alt</code> metni yazılır. Sadece dekoratif görsellerde boş alt niteliği (<code>alt=""</code>) kullanılır; böylece ekran okuyucular gereksiz dosya adlarını okumaz.</p><div class="code-block"><pre><code>&lt;img src="images/atolye.jpg"
+     alt="Ahşap masa üzerinde açık bir dizüstü bilgisayar"
+     width="800" height="500"
+     loading="lazy"&gt;
+
+&lt;picture&gt;
+  &lt;source media="(max-width: 600px)" srcset="small.webp"&gt;
+  &lt;img src="large.webp" alt="Dağ manzarası"&gt;
+&lt;/picture&gt;</code></pre></div><p><code>width</code> ve <code>height</code> değerleri görsel yüklenmeden önce yer ayrılmasına yardım ederek yerleşim kaymasını azaltabilir. Sayfanın alt tarafındaki görsellerde <code>loading="lazy"</code> kullanılabilir. İlk ekranda görünen ana görseli gereksiz yere lazy-load yapmak doğru değildir.</p><p>Ses için <code>audio</code>, video için <code>video</code> elementleri bulunur. Altyazı eklemek için <code>track</code> elementi ve WebVTT dosyaları kullanılabilir.</p></section>
+<section><h2 id="listeler">Listeler</h2><p>Sırasız listeler <code>ul</code>, sıralı listeler <code>ol</code>, terim-açıklama çiftleri ise <code>dl</code> ile oluşturulur. Her liste öğesi <code>li</code> elementidir.</p><div class="code-block"><pre><code>&lt;ol&gt;
+  &lt;li&gt;HTML belgesini oluştur&lt;/li&gt;
+  &lt;li&gt;CSS dosyasını bağla&lt;/li&gt;
+  &lt;li&gt;JavaScript davranışını ekle&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;dl&gt;
+  &lt;dt&gt;DOM&lt;/dt&gt;
+  &lt;dd&gt;Belgenin nesne modeli.&lt;/dd&gt;
+&lt;/dl&gt;</code></pre></div></section>
+<section><h2 id="tablolar">Tablolar</h2><p>Tablolar, satır ve sütunlardan oluşan ilişkili verileri sunmak içindir. Sayfa düzeni oluşturmak için tablo kullanmak modern web geliştirmede uygun değildir. <code>caption</code> tablo başlığını, <code>thead</code> başlık satırlarını, <code>tbody</code> ana verileri, <code>tfoot</code> özet satırlarını gruplar.</p><div class="code-block"><pre><code>&lt;table&gt;
+  &lt;caption&gt;Dosya türleri&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th scope="col"&gt;Uzantı&lt;/th&gt;
+        &lt;th scope="col"&gt;Kullanım&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;.html&lt;/td&gt;&lt;td&gt;Belge yapısı&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;.css&lt;/td&gt;&lt;td&gt;Görünüm&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre></div><p>Başlık hücrelerinde <code>th</code> ve uygun <code>scope</code> değerleri kullanmak tablo ilişkilerini ekran okuyucular için anlaşılır kılar.</p></section>
+<section><h2 id="semantik">Semantik HTML</h2><p>Semantik elementler, içeriklerinin amacını hem tarayıcıya hem geliştiriciye anlatır. Her şeyi <code>div</code> ile kurmak mümkün olsa da anlamlı elementler belge yapısını daha anlaşılır hale getirir.</p><ul><li><strong>header:</strong> Sayfa veya bölümün giriş alanı.</li><li><strong>nav:</strong> Önemli gezinme bağlantıları.</li><li><strong>main:</strong> Sayfanın ana ve benzersiz içeriği. Genellikle bir kez kullanılır.</li><li><strong>article:</strong> Tek başına anlamlı olabilen içerik.</li><li><strong>section:</strong> Tematik içerik bölümü; çoğunlukla başlığı bulunur.</li><li><strong>aside:</strong> Ana içeriğe dolaylı olarak bağlı içerik.</li><li><strong>footer:</strong> Sayfa veya bölüm alt bilgisi.</li></ul><div class="code-block"><pre><code>&lt;header&gt;&lt;nav aria-label="Ana menü"&gt;...&lt;/nav&gt;&lt;/header&gt;
+&lt;main&gt;
+  &lt;article&gt;
+    &lt;header&gt;&lt;h1&gt;Makale başlığı&lt;/h1&gt;&lt;/header&gt;
+    &lt;section&gt;&lt;h2&gt;İlk bölüm&lt;/h2&gt;...&lt;/section&gt;
+  &lt;/article&gt;
+  &lt;aside&gt;İlgili bağlantılar&lt;/aside&gt;
+&lt;/main&gt;
+&lt;footer&gt;Alt bilgi&lt;/footer&gt;</code></pre></div></section>
+<section><h2 id="formlar">Formlar</h2><p>Formlar kullanıcıdan veri toplar. Her form kontrolünün anlaşılır bir etiketi olmalıdır. <code>label</code> elementinin <code>for</code> niteliği, ilgili kontrolün <code>id</code> değeriyle eşleşir.</p><div class="code-block"><pre><code>&lt;form action="/kayit" method="post"&gt;
+  &lt;label for="email"&gt;E-posta adresi&lt;/label&gt;
+  &lt;input id="email" name="email" type="email" required&gt;
+
+  &lt;label for="topic"&gt;Konu&lt;/label&gt;
+  &lt;select id="topic" name="topic"&gt;
+    &lt;option value="html"&gt;HTML&lt;/option&gt;
+    &lt;option value="css"&gt;CSS&lt;/option&gt;
+  &lt;/select&gt;
+  &lt;button type="submit"&gt;Gönder&lt;/button&gt;
+&lt;/form&gt;</code></pre></div><p>Yaygın input türleri arasında <code>text</code>, <code>email</code>, <code>password</code>, <code>number</code>, <code>date</code>, <code>checkbox</code>, <code>radio</code> ve <code>file</code> bulunur. <code>name</code> niteliği form verisinin sunucuya hangi anahtarla gönderileceğini belirler. İstemci tarafı doğrulama kullanıcı deneyimini iyileştirir; güvenlik için sunucu tarafında da doğrulama yapılmalıdır.</p><p><code>fieldset</code> ve <code>legend</code> ilişkili kontrolleri gruplar. Hata mesajları kontrolle ilişkilendirilmeli ve yalnızca renkle ifade edilmemelidir.</p></section>
+<section><h2 id="erisilebilirlik">Erişilebilirlik</h2><p>Erişilebilir HTML, farklı cihazlar ve yardımcı teknolojiler kullanan kişilerin içeriğe ulaşmasını kolaylaştırır. Semantik elementler, klavye ile gezinme, görünür odak göstergeleri, açıklayıcı bağlantı metinleri ve görseller için uygun alternatif metinler temel yapı taşlarıdır.</p><ul><li>Başlıkları mantıklı bir hiyerarşide kullanın.</li><li>Form alanlarını görünür etiketlerle tanımlayın.</li><li>Buton ve bağlantıları amaçlarına uygun seçin. Sayfa içi işlem için button, gezinme için a kullanılır.</li><li>Renk kontrastını yeterli tutun; bilgi yalnızca renkle aktarılmasın.</li><li>Klavye ile tüm etkileşimli öğelere ulaşılabildiğini kontrol edin.</li><li>ARIA'yı semantik HTML'nin yerine değil, gerektiğinde tamamlayıcı olarak kullanın.</li></ul></section>
+<section><h2 id="seo">HTML ve SEO temelleri</h2><p>Arama motorlarının sayfayı anlamasına yardımcı olan temel HTML unsurları arasında özgün <code>title</code>, açıklayıcı meta description, anlaşılır başlıklar, taranabilir bağlantılar ve doğru canonical adres bulunur. Her sayfanın içeriği gerçekten farklı olmalı; başlık ve açıklamalar da o sayfayı doğru anlatmalıdır.</p><div class="code-block"><pre><code>&lt;title&gt;CSS Flexbox Rehberi | Quarteng&lt;/title&gt;
+&lt;meta name="description"
+      content="CSS Flexbox düzen modelini örneklerle öğrenin."&gt;
+&lt;link rel="canonical"
+      href="https://quarteng.github.io/docs/css.html"&gt;</code></pre></div><p>Meta keywords etiketi modern Google sıralaması için kullanılmaz. Anahtar kelimeleri tekrar tekrar doldurmak yerine kullanıcıya yararlı, özgün ve iyi düzenlenmiş içerik hazırlayın. Sitemap ve robots.txt teknik keşfedilebilirliğe yardımcı olur; indeks garantisi vermez.</p></section>
+<section><h2 id="performans">Performans ve iyi uygulamalar</h2><ul><li>Gereksiz iç içe elementlerden kaçının ve HTML'yi okunabilir tutun.</li><li>Görselleri uygun boyutta ve modern formatlarda sunun.</li><li>CSS ve JavaScript dosyalarını amacına uygun şekilde bağlayın.</li><li>Harici bağlantılarda güvenlik ve gizlilik niteliklerini değerlendirin.</li><li>HTML doğrulayıcılarıyla hatalı iç içe geçişleri ve geçersiz nitelikleri kontrol edin.</li><li>İçeriğin JavaScript kapalıyken de temel anlamını korumasını hedefleyin.</li></ul><div class="info-box"><p><strong>Unutma:</strong> Geçerli HTML tek başına hızlı, güvenli veya erişilebilir bir site garantisi değildir. Bunlar tasarım, içerik ve test sürecinin tamamında ele alınmalıdır.</p></div></section>
+<div class="doc-nav-bottom"><a href="../index.html">← Ana sayfa</a><a href="css.html">CSS dokümantasyonu →</a></div>
+</main></div>
+<footer class="site-footer"><div class="container footer-main"><a class="brand" href="../index.html"><span class="brand-mark">Q</span><span>quarteng<span class="brand-dot">.</span></span></a><p>Web geliştirme bilgisini herkes için erişilebilir kıl.</p><div class="footer-links"><a href="html.html">HTML</a><a href="css.html">CSS</a><a href="javascript.html">JavaScript</a><a href="../about.html">Hakkında</a><a href="https://github.com/quarteng">GitHub ↗</a></div></div><div class="container footer-bottom"><span>© <span data-year></span> Quarteng. Açık kaynak.</span><span>Geliştirici: Mehmet Şahin · <a href="mailto:mdev.team@proton.me">mdev.team@proton.me</a></span></div></footer>
+</body></html>
